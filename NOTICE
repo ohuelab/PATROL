@@ -1,0 +1,36 @@
+PATROL — third-party attributions
+==================================
+
+PATROL is distributed under the MIT License (see LICENSE). It depends on, and
+in some cases ports algorithmic ideas from, the following third-party works.
+
+Runtime Python dependencies
+---------------------------
+
+- numpy, scipy, pandas, scikit-learn  (BSD-3-Clause)
+- torch                               (BSD-3-Clause)
+- pydantic, pyyaml                    (MIT)
+- peft, transformers                  (Apache-2.0)
+- biopython                           (Biopython License, BSD-3-Clause-style)
+- botorch                             (MIT)
+- pygmo / pagmo2                      (MPL-2.0)
+- AbLang2 (Olsen et al. 2024)         (BSD-3-Clause)
+- AntiFold (Hoie et al. 2024)         (BSD-3-Clause; optional, only required
+                                       for the AntiFold generator and the
+                                       antifold_nll developability metric)
+
+External tools (not Python deps; consumed via subprocess in the example only)
+-----------------------------------------------------------------------------
+
+- Rosetta / FlexddG  (academic license; see https://www.rosettacommons.org/)
+  PATROL only invokes `rosetta_scripts` as an external binary in
+  examples/rosetta_flexddg/. No Rosetta source is bundled.
+
+Data
+----
+
+- BLOSUM62 substitution matrix (Henikoff & Henikoff, 1992) is embedded in
+  patrol/embeddings.py for the BLOSUM-eigendecomposition embedding.
+
+- The 1N8Z PDB shipped under examples/1N8Z/data/ is from the RCSB Protein Data
+  Bank (https://www.rcsb.org) and is in the public domain.

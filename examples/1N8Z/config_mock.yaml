@@ -1,0 +1,30 @@
+# Mock-oracle smoke test for the 1N8Z example.
+# Finishes in <1 minute on a laptop. Generates random ΔΔGs.
+generator:
+  type: naive
+  n_generate: 50
+surrogate:
+  type: gpr
+  embedding: blosum
+acquisition:
+  type: tchebycheff_greedy
+  batch_size: 10
+developability:
+  ip_seq: true
+  hydrophobicity: true
+  mock: true
+weights:
+  binding_alpha: 1.0
+  dev_alpha: 1.0
+oracle:
+  type: mock
+max_cycles: 3
+seed: 0
+output_dir: results/1N8Z_mock
+target:
+  poi: 1N8Z
+  pdb_file: examples/1N8Z/data/1N8Z.pdb
+  mutable_chain: H
+  wildtype_heavy: EVQLVESGGGLVQPGGSLRLSCAASGFNIKDTYIHWVRQAPGKGLEWVARIYPTNGYTRYADSVKGRFTISADTSKNTAYLQMNSLRAEDTAVYYCLRWTPDYITAMDFWGQGTLVTVSS
+  wildtype_light: DIQMTQSPSSLSASVGDRVTITCRASQDVNTAVAWYQQKPGKAPKLLIYSASFLYSGVPSRFSGSRSGTDFTLTISSLQPEDFATYYCQQYFRMPPGFGQGTKVEIK
+  mask_indices: [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108]

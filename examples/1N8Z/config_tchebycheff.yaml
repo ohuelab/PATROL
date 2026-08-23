@@ -1,0 +1,46 @@
+# Default recipe: AbLang2+REINFORCE + GPR(AbLang2) + Dirichlet-Tchebycheff.
+# Uses group-normalized advantages and reference-policy reverse KL,
+# binding-weighted Dirichlet (binding_alpha=3.0), Tchebycheff-greedy
+# acquisition. No UCB, no wt_logit_bias, no objective clipping.
+generator:
+  type: reinforce_ablang2
+  n_generate: 200
+  use_lora: true
+  lora_r: 8
+  lora_alpha: 16
+reinforce:
+  enabled: true
+  group_size: 8
+  kl_coeff: 0.1
+  lr: 0.0001
+  epochs_per_cycle: 2
+  max_replay: 5000
+  use_replay: false
+surrogate:
+  type: gpr
+  embedding: ablang2
+  kernel: rbf
+acquisition:
+  type: tchebycheff_greedy
+  batch_size: 40
+developability:
+  ablang2_ppl_cdr: true
+  ip_seq: true
+  hydrophobicity: true
+weights:
+  binding_alpha: 3.0
+  dev_alpha: 1.0
+oracle:
+  type: csv
+  queue_dir: results/1N8Z_tchebycheff/oracle_queue
+  poll_interval_sec: 30.0
+max_cycles: 10
+seed: 0
+output_dir: results/1N8Z_tchebycheff
+target:
+  poi: 1N8Z
+  pdb_file: examples/1N8Z/data/1N8Z.pdb
+  mutable_chain: H
+  wildtype_heavy: EVQLVESGGGLVQPGGSLRLSCAASGFNIKDTYIHWVRQAPGKGLEWVARIYPTNGYTRYADSVKGRFTISADTSKNTAYLQMNSLRAEDTAVYYCLRWTPDYITAMDFWGQGTLVTVSS
+  wildtype_light: DIQMTQSPSSLSASVGDRVTITCRASQDVNTAVAWYQQKPGKAPKLLIYSASFLYSGVPSRFSGSRSGTDFTLTISSLQPEDFATYYCQQYFRMPPGFGQGTKVEIK
+  mask_indices: [96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108]

@@ -1,0 +1,42 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.DS_Store
+*.swp
+
+# uv
+.uv-cache/
+uv.lock
+
+# PATROL run outputs
+results/
+*.tsv
+!tests/**/*.tsv
+!examples/**/*.tsv
+checkpoints/
+oracle_queue/
+
+# Per-target backrub ensembles are user-supplied (typically symlinks to
+# locally generated Rosetta output); never commit them.
+examples/**/data/backrub_*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
